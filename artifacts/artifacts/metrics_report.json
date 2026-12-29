@@ -1,0 +1,520 @@
+{
+  "dataset_audit": {
+    "source_doi": "10.17632/dzz48mvjht.1",
+    "csv_path": "artifacts/data/Cardiovascular_Disease_Dataset.csv",
+    "raw_rows": 1000,
+    "clean_rows": 1000,
+    "duplicate_rows_removed": 0,
+    "missing_values_total": 0,
+    "target_distribution": {
+      "1": 580,
+      "0": 420
+    },
+    "out_of_bounds_counts": {
+      "serumcholestrol": 53
+    },
+    "zero_cholesterol_count": 53
+  },
+  "modes": {
+    "full": {
+      "feature_columns": [
+        "age",
+        "gender",
+        "restingBP",
+        "serumcholestrol",
+        "fastingbloodsugar",
+        "chestpain",
+        "restingelectro",
+        "maxheartrate",
+        "exerciseangina",
+        "oldpeak",
+        "slope",
+        "noofmajorvessels"
+      ],
+      "tabular_benchmark": [
+        {
+          "model": "LightGBM",
+          "cv_roc_auc": 0.9950610632183908,
+          "cv_pr_auc": 0.9959748698066104,
+          "cv_f1": 0.9786324786324786,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_accuracy": 1.0,
+          "test_recall": 1.0,
+          "test_specificity": 1.0,
+          "test_f1": 1.0,
+          "test_brier": 0.0025968632938986637,
+          "screening_threshold": 0.5,
+          "screening_recall": 1.0,
+          "screening_specificity": 1.0
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_roc_auc": 0.9944581280788177,
+          "cv_pr_auc": 0.9952758484082161,
+          "cv_f1": 0.9776357827476039,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_accuracy": 0.99,
+          "test_recall": 1.0,
+          "test_specificity": 0.9761904761904762,
+          "test_f1": 0.9914529914529915,
+          "test_brier": 0.004846489966632213,
+          "screening_threshold": 0.5,
+          "screening_recall": 1.0,
+          "screening_specificity": 0.9761904761904762
+        },
+        {
+          "model": "XGBoost",
+          "cv_roc_auc": 0.9941438321018062,
+          "cv_pr_auc": 0.9951992716060112,
+          "cv_f1": 0.9723404255319149,
+          "test_roc_auc": 0.999692118226601,
+          "test_pr_auc": 0.9997795703258829,
+          "test_accuracy": 0.99,
+          "test_recall": 0.9913793103448276,
+          "test_specificity": 0.9880952380952381,
+          "test_f1": 0.9913793103448276,
+          "test_brier": 0.007875519659902854,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9913793103448276,
+          "screening_specificity": 0.9880952380952381
+        },
+        {
+          "model": "RandomForest",
+          "cv_roc_auc": 0.9927840209359606,
+          "cv_pr_auc": 0.9937739448603964,
+          "cv_f1": 0.9667738478027867,
+          "test_roc_auc": 0.9990763546798029,
+          "test_pr_auc": 0.9993425849721952,
+          "test_accuracy": 0.985,
+          "test_recall": 0.9913793103448276,
+          "test_specificity": 0.9761904761904762,
+          "test_f1": 0.9871244635193133,
+          "test_brier": 0.024092157747020223,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9913793103448276,
+          "screening_specificity": 0.9761904761904762
+        },
+        {
+          "model": "ExtraTrees",
+          "cv_roc_auc": 0.990154197454844,
+          "cv_pr_auc": 0.9920939301951529,
+          "cv_f1": 0.9619978284473398,
+          "test_roc_auc": 0.9964080459770115,
+          "test_pr_auc": 0.9974222591626732,
+          "test_accuracy": 0.96,
+          "test_recall": 0.9655172413793104,
+          "test_specificity": 0.9523809523809523,
+          "test_f1": 0.9655172413793104,
+          "test_brier": 0.028596656055027366,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9655172413793104,
+          "screening_specificity": 0.9523809523809523
+        },
+        {
+          "model": "LogisticRegression",
+          "cv_roc_auc": 0.9888392857142858,
+          "cv_pr_auc": 0.9898937060768269,
+          "cv_f1": 0.9673202614379085,
+          "test_roc_auc": 0.9980500821018062,
+          "test_pr_auc": 0.9985852243504851,
+          "test_accuracy": 0.985,
+          "test_recall": 0.9827586206896551,
+          "test_specificity": 0.9880952380952381,
+          "test_f1": 0.987012987012987,
+          "test_brier": 0.018740712261781815,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9827586206896551,
+          "screening_specificity": 0.9880952380952381
+        }
+      ],
+      "tabular_summary": {
+        "best_model": "LightGBM",
+        "best_screening_threshold": 0.5,
+        "best_test_metrics_default": {
+          "threshold": 0.5,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "accuracy": 1.0,
+          "sensitivity_recall": 1.0,
+          "specificity": 1.0,
+          "precision_ppv": 1.0,
+          "f1_score": 1.0,
+          "brier_score": 0.0025968632938986637,
+          "confusion_matrix": {
+            "tn": 84,
+            "fp": 0,
+            "fn": 0,
+            "tp": 116
+          }
+        },
+        "best_test_metrics_screening": {
+          "threshold": 0.5,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "accuracy": 1.0,
+          "sensitivity_recall": 1.0,
+          "specificity": 1.0,
+          "precision_ppv": 1.0,
+          "f1_score": 1.0,
+          "brier_score": 0.0025968632938986637,
+          "confusion_matrix": {
+            "tn": 84,
+            "fp": 0,
+            "fn": 0,
+            "tp": 116
+          }
+        },
+        "permutation_importance": [
+          {
+            "feature": "slope",
+            "importance_mean": 0.19162561576354678,
+            "importance_std": 0.024422044464665147
+          },
+          {
+            "feature": "restingBP",
+            "importance_mean": 0.005692391899288437,
+            "importance_std": 0.002275107402311532
+          },
+          {
+            "feature": "oldpeak",
+            "importance_mean": 0.002538314176245193,
+            "importance_std": 0.0009311911757443355
+          },
+          {
+            "feature": "chestpain",
+            "importance_mean": 0.002408319649698987,
+            "importance_std": 0.000865861632159628
+          },
+          {
+            "feature": "serumcholestrol",
+            "importance_mean": 0.0011562671045429666,
+            "importance_std": 0.0006484945599930276
+          },
+          {
+            "feature": "maxheartrate",
+            "importance_mean": 0.0009441707717569914,
+            "importance_std": 0.0007459149792504734
+          },
+          {
+            "feature": "restingelectro",
+            "importance_mean": 0.0005747126436781509,
+            "importance_std": 0.00035708780379583937
+          },
+          {
+            "feature": "gender",
+            "importance_mean": 0.0005405035577449535,
+            "importance_std": 0.0003504720436471223
+          },
+          {
+            "feature": "noofmajorvessels",
+            "importance_mean": 7.525998905308176e-05,
+            "importance_std": 0.00010904062295093346
+          },
+          {
+            "feature": "fastingbloodsugar",
+            "importance_mean": 6.841817186644671e-05,
+            "importance_std": 0.0001385362392673517
+          },
+          {
+            "feature": "age",
+            "importance_mean": 2.0525451559927353e-05,
+            "importance_std": 4.1050903119854706e-05
+          },
+          {
+            "feature": "exerciseangina",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+          }
+        ]
+      },
+      "multimodal_tabular_branch": {
+        "screening_threshold": 0.5,
+        "test_metrics_default": {
+          "threshold": 0.5,
+          "roc_auc": 0.9969211822660098,
+          "pr_auc": 0.9977309232224322,
+          "accuracy": 0.97,
+          "sensitivity_recall": 0.9827586206896551,
+          "specificity": 0.9523809523809523,
+          "precision_ppv": 0.9661016949152542,
+          "f1_score": 0.9743589743589743,
+          "brier_score": 0.021414749916016388,
+          "confusion_matrix": {
+            "tn": 80,
+            "fp": 4,
+            "fn": 2,
+            "tp": 114
+          }
+        },
+        "test_metrics_screening": {
+          "threshold": 0.5,
+          "roc_auc": 0.9969211822660098,
+          "pr_auc": 0.9977309232224322,
+          "accuracy": 0.97,
+          "sensitivity_recall": 0.9827586206896551,
+          "specificity": 0.9523809523809523,
+          "precision_ppv": 0.9661016949152542,
+          "f1_score": 0.9743589743589743,
+          "brier_score": 0.021414749916016388,
+          "confusion_matrix": {
+            "tn": 80,
+            "fp": 4,
+            "fn": 2,
+            "tp": 114
+          }
+        },
+        "final_val_loss": 0.06659910082817078,
+        "imaging_branch_status": "Initialized (architecture-ready); awaiting Indian DICOM/CT/MRI institutional access (e.g., ICADD) for supervised imaging fine-tuning."
+      }
+    },
+    "non_invasive": {
+      "feature_columns": [
+        "age",
+        "gender",
+        "restingBP",
+        "serumcholestrol",
+        "fastingbloodsugar",
+        "chestpain",
+        "restingelectro",
+        "maxheartrate",
+        "exerciseangina",
+        "oldpeak",
+        "slope"
+      ],
+      "tabular_benchmark": [
+        {
+          "model": "LightGBM",
+          "cv_roc_auc": 0.9944901990968802,
+          "cv_pr_auc": 0.9952105991841871,
+          "cv_f1": 0.9764957264957265,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_accuracy": 0.995,
+          "test_recall": 1.0,
+          "test_specificity": 0.9880952380952381,
+          "test_f1": 0.9957081545064378,
+          "test_brier": 0.003549254575918881,
+          "screening_threshold": 0.5,
+          "screening_recall": 1.0,
+          "screening_specificity": 0.9880952380952381
+        },
+        {
+          "model": "XGBoost",
+          "cv_roc_auc": 0.9943426724137931,
+          "cv_pr_auc": 0.9952724048909365,
+          "cv_f1": 0.9775880469583778,
+          "test_roc_auc": 0.9991789819376027,
+          "test_pr_auc": 0.9993921264892132,
+          "test_accuracy": 0.99,
+          "test_recall": 0.9913793103448276,
+          "test_specificity": 0.9880952380952381,
+          "test_f1": 0.9913793103448276,
+          "test_brier": 0.007828319863895303,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9913793103448276,
+          "screening_specificity": 0.9880952380952381
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_roc_auc": 0.9939578201970444,
+          "cv_pr_auc": 0.9946523947961712,
+          "cv_f1": 0.9787234042553191,
+          "test_roc_auc": 0.9998973727422004,
+          "test_pr_auc": 0.9999263188918361,
+          "test_accuracy": 0.99,
+          "test_recall": 1.0,
+          "test_specificity": 0.9761904761904762,
+          "test_f1": 0.9914529914529915,
+          "test_brier": 0.005438412269110278,
+          "screening_threshold": 0.5,
+          "screening_recall": 1.0,
+          "screening_specificity": 0.9761904761904762
+        },
+        {
+          "model": "RandomForest",
+          "cv_roc_auc": 0.9928994766009852,
+          "cv_pr_auc": 0.9937074192256976,
+          "cv_f1": 0.9646302250803859,
+          "test_roc_auc": 0.9989737274220033,
+          "test_pr_auc": 0.999240605317472,
+          "test_accuracy": 0.985,
+          "test_recall": 0.9913793103448276,
+          "test_specificity": 0.9761904761904762,
+          "test_f1": 0.9871244635193133,
+          "test_brier": 0.02157422103368803,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9913793103448276,
+          "screening_specificity": 0.9761904761904762
+        },
+        {
+          "model": "LogisticRegression",
+          "cv_roc_auc": 0.9896410611658457,
+          "cv_pr_auc": 0.9901106160999426,
+          "cv_f1": 0.9629629629629629,
+          "test_roc_auc": 0.9978448275862069,
+          "test_pr_auc": 0.9984083283581159,
+          "test_accuracy": 0.98,
+          "test_recall": 0.9827586206896551,
+          "test_specificity": 0.9761904761904762,
+          "test_f1": 0.9827586206896551,
+          "test_brier": 0.01929004138671125,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9827586206896551,
+          "screening_specificity": 0.9761904761904762
+        },
+        {
+          "model": "ExtraTrees",
+          "cv_roc_auc": 0.989365250410509,
+          "cv_pr_auc": 0.9908940625613559,
+          "cv_f1": 0.9619978284473398,
+          "test_roc_auc": 0.9951765188834154,
+          "test_pr_auc": 0.9963859116751794,
+          "test_accuracy": 0.96,
+          "test_recall": 0.9655172413793104,
+          "test_specificity": 0.9523809523809523,
+          "test_f1": 0.9655172413793104,
+          "test_brier": 0.029743493097124894,
+          "screening_threshold": 0.5,
+          "screening_recall": 0.9655172413793104,
+          "screening_specificity": 0.9523809523809523
+        }
+      ],
+      "tabular_summary": {
+        "best_model": "LightGBM",
+        "best_screening_threshold": 0.5,
+        "best_test_metrics_default": {
+          "threshold": 0.5,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "accuracy": 0.995,
+          "sensitivity_recall": 1.0,
+          "specificity": 0.9880952380952381,
+          "precision_ppv": 0.9914529914529915,
+          "f1_score": 0.9957081545064378,
+          "brier_score": 0.003549254575918881,
+          "confusion_matrix": {
+            "tn": 83,
+            "fp": 1,
+            "fn": 0,
+            "tp": 116
+          }
+        },
+        "best_test_metrics_screening": {
+          "threshold": 0.5,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "accuracy": 0.995,
+          "sensitivity_recall": 1.0,
+          "specificity": 0.9880952380952381,
+          "precision_ppv": 0.9914529914529915,
+          "f1_score": 0.9957081545064378,
+          "brier_score": 0.003549254575918881,
+          "confusion_matrix": {
+            "tn": 83,
+            "fp": 1,
+            "fn": 0,
+            "tp": 116
+          }
+        },
+        "permutation_importance": [
+          {
+            "feature": "slope",
+            "importance_mean": 0.19712643678160918,
+            "importance_std": 0.026497189370570856
+          },
+          {
+            "feature": "restingBP",
+            "importance_mean": 0.006321839080459757,
+            "importance_std": 0.002359028404619264
+          },
+          {
+            "feature": "oldpeak",
+            "importance_mean": 0.0028667214012041567,
+            "importance_std": 0.0007918202659649172
+          },
+          {
+            "feature": "chestpain",
+            "importance_mean": 0.0028119868637110023,
+            "importance_std": 0.000976344333024267
+          },
+          {
+            "feature": "serumcholestrol",
+            "importance_mean": 0.0013409961685823869,
+            "importance_std": 0.0005117203599155893
+          },
+          {
+            "feature": "maxheartrate",
+            "importance_mean": 0.0009989053092501533,
+            "importance_std": 0.0005883167166585962
+          },
+          {
+            "feature": "gender",
+            "importance_mean": 0.0007525998905309139,
+            "importance_std": 0.00032381389070060724
+          },
+          {
+            "feature": "restingelectro",
+            "importance_mean": 0.0006978653530377743,
+            "importance_std": 0.0004259546364607096
+          },
+          {
+            "feature": "age",
+            "importance_mean": 0.0001710454296660909,
+            "importance_std": 9.675790656630489e-05
+          },
+          {
+            "feature": "fastingbloodsugar",
+            "importance_mean": 7.525998905308176e-05,
+            "importance_std": 0.00010239894326146417
+          },
+          {
+            "feature": "exerciseangina",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+          }
+        ]
+      },
+      "multimodal_tabular_branch": {
+        "screening_threshold": 0.5,
+        "test_metrics_default": {
+          "threshold": 0.5,
+          "roc_auc": 0.9974343185550082,
+          "pr_auc": 0.9981191897101445,
+          "accuracy": 0.985,
+          "sensitivity_recall": 0.9827586206896551,
+          "specificity": 0.9880952380952381,
+          "precision_ppv": 0.991304347826087,
+          "f1_score": 0.987012987012987,
+          "brier_score": 0.01682935383402396,
+          "confusion_matrix": {
+            "tn": 83,
+            "fp": 1,
+            "fn": 2,
+            "tp": 114
+          }
+        },
+        "test_metrics_screening": {
+          "threshold": 0.5,
+          "roc_auc": 0.9974343185550082,
+          "pr_auc": 0.9981191897101445,
+          "accuracy": 0.985,
+          "sensitivity_recall": 0.9827586206896551,
+          "specificity": 0.9880952380952381,
+          "precision_ppv": 0.991304347826087,
+          "f1_score": 0.987012987012987,
+          "brier_score": 0.01682935383402396,
+          "confusion_matrix": {
+            "tn": 83,
+            "fp": 1,
+            "fn": 2,
+            "tp": 114
+          }
+        },
+        "final_val_loss": 0.056345630437135696,
+        "imaging_branch_status": "Initialized (architecture-ready); awaiting Indian DICOM/CT/MRI institutional access (e.g., ICADD) for supervised imaging fine-tuning."
+      }
+    }
+  }
+}
